@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1728">
+  <title>Simon's Lab 4</title>
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAOUlEQVR42mMQVbGgKWIYtWDQWbBh9iMK0eCwoDx6C9lo1IJRC0YtGLVg1IJRC0YtoIYFow2vYWgBABxmBr1b53vTAAAAAElFTkSuQmCC">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; background: #0e1728; color: #ebf3ff; }
+    body { display: grid; place-items: center; font: 16px system-ui, sans-serif; overflow: hidden; }
+    main {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      width: min(100vw, calc(100dvh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      background: #121e30;
+      overflow: hidden;
+    }
+    canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
+    .launch {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: max(18px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+        max(18px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      overflow: auto;
+      background: radial-gradient(ellipse at 50% 0%, #233c56, #121e30 72%);
+    }
+    [hidden] { display: none !important; }
+    .panel {
+      width: min(100%, 440px);
+      margin: auto;
+      padding: clamp(18px, 5vw, 32px);
+      border: 1px solid #45677f;
+      border-top: 3px solid #9ae3ee;
+      border-radius: 10px;
+      background: #152438;
+    }
+    h1 { margin: 0; font-size: clamp(26px, 5vw, 48px); line-height: 1.1; letter-spacing: -.045em; }
+    p { margin: 8px 0 0; line-height: 1.45; color: #c0d1e1; }
+    .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+    button {
+      min-height: 44px;
+      padding: 8px 20px;
+      border: 0;
+      border-radius: 5px;
+      background: #9ae3ee;
+      color: #132436;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #b6f0f7; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    #loading-message { margin: 0; min-height: 1.45em; }
+    progress { width: 100%; height: 8px; accent-color: #9ae3ee; }
+    dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 5px 12px;
+      margin: 18px 0 0;
+      padding-top: 14px;
+      border-top: 1px solid #38516a;
+      font-size: 14px;
+    }
+    dt { color: #a9c9df; }
+    dd { margin: 0; }
+    .touch-hint { display: none; }
+    @media (any-pointer: coarse) {
+      main { width: 100vw; height: 100vh; height: 100dvh; aspect-ratio: auto; }
+    }
+    @media (pointer: coarse) {
+      dl { display: none; }
+      .touch-hint { display: block; margin-top: 16px; font-size: 14px; }
+    }
+    @media (max-height: 430px) and (pointer: fine) {
+      .panel { padding: 14px 18px; }
+      dl { grid-template-columns: repeat(2, max-content 1fr); margin-top: 10px; padding-top: 8px; }
+      .actions { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="game">
+    <canvas id="unity-canvas" tabindex="-1" aria-label="Simon's Lab 4 game"></canvas>
+    <section class="launch" aria-labelledby="game-title">
+      <div class="panel">
+        <h1 id="game-title">Simon’s Lab 4</h1>
+        <p>Follow each room’s rule to reach the exit.</p>
+        <div class="actions">
+          <button id="play" type="button">Play</button>
+          <p id="loading-message" role="status" hidden></p>
+          <progress aria-label="Loading progress" max="1" value="0" hidden></progress>
+        </div>
+        <dl aria-label="Keyboard controls">
+          <dt>Move</dt><dd>A / D or ← / →</dd>
+          <dt>Jump</dt><dd>Space, W, or ↑</dd>
+          <dt>Dash</dt><dd>Z or L</dd>
+          <dt>Retry</dt><dd>R</dd>
+        </dl>
+        <p class="touch-hint">Use the on-screen controls. Turn your device sideways for a wider view.</p>
+        <noscript><p>Enable JavaScript to play.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <script>
+    const canvas = document.querySelector("#unity-canvas");
+    const launch = document.querySelector(".launch");
+    const play = document.querySelector("#play");
+    const progress = document.querySelector("progress");
+    const message = document.querySelector("#loading-message");
+    const build = "Build/";
+    function showError(error) {
+      console.error(error);
+      launch.hidden = false;
+      message.hidden = false;
+      progress.hidden = true;
+      message.textContent = "The game couldn’t load.";
+      play.hidden = false;
+      play.textContent = "Reload page";
+      play.onclick = () => location.reload();
+      play.focus({ preventScroll: true });
+    }
+
+    play.onclick = () => {
+      play.hidden = true;
+      message.hidden = false;
+      message.textContent = "Loading the game…";
+      progress.hidden = false;
+      const loader = document.createElement("script");
+      loader.src = build + "PublisherDemo.loader.js";
+      loader.onerror = showError;
+      loader.onload = async () => {
+        try {
+          await createUnityInstance(canvas, {
+            dataUrl: build + "PublisherDemo.data.unityweb",
+            frameworkUrl: build + "PublisherDemo.framework.js.unityweb",
+            codeUrl: build + "PublisherDemo.wasm.unityweb",
+            streamingAssetsUrl: "StreamingAssets",
+            companyName: "DefaultCompany",
+            productName: "Simon's Lab 4",
+            productVersion: "1.0",
+            devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+            showBanner: (text, type) => {
+              if (type === "error") showError(text);
+              else console.warn(text);
+            }
+          }, value => { progress.value = value; });
+          launch.hidden = true;
+          canvas.tabIndex = 0;
+          canvas.focus({ preventScroll: true });
+        } catch (error) {
+          showError(error);
+        }
+      };
+      document.body.appendChild(loader);
+    };
+  </script>
+</body>
+</html>
