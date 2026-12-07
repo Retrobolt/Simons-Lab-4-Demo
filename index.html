@@ -33,6 +33,20 @@
     }
     [hidden] { display: none !important; }
     p { margin: 0; line-height: 1.45; color: #c0d1e1; }
+    #jump-spin-preview {
+      position: absolute;
+      inset-inline: 0;
+      bottom: max(8px, env(safe-area-inset-bottom));
+      width: max-content;
+      max-width: calc(100% - 24px);
+      margin-inline: auto;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: #152438;
+      color: #ebf3ff;
+      font-size: 14px;
+      pointer-events: none;
+    }
     button {
       min-height: 44px;
       padding: 8px 20px;
@@ -61,6 +75,7 @@
       <button id="reload" type="button" hidden>Reload page</button>
     </div>
     <noscript><div class="loading"><p>Enable JavaScript to play.</p></div></noscript>
+    <p id="jump-spin-preview" role="status" hidden></p>
   </main>
   <script>
     const canvas = document.querySelector("#unity-canvas");
@@ -80,14 +95,14 @@
 
     reload.onclick = () => location.reload();
     const loader = document.createElement("script");
-    loader.src = build + "PublisherDemoSpin.loader.js";
+    loader.src = build + "PublisherDemoSpinPreview.loader.js";
     loader.onerror = showError;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: build + "PublisherDemoSpin.data.unityweb",
-          frameworkUrl: build + "PublisherDemoSpin.framework.js.unityweb",
-          codeUrl: build + "PublisherDemoSpin.wasm.unityweb",
+          dataUrl: build + "PublisherDemoSpinPreview.data.unityweb",
+          frameworkUrl: build + "PublisherDemoSpinPreview.framework.js.unityweb",
+          codeUrl: build + "PublisherDemoSpinPreview.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "DefaultCompany",
           productName: "Simon's Lab 4",
