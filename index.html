@@ -99,6 +99,7 @@
           <dt>Move</dt><dd>A / D or ← / →</dd>
           <dt>Jump</dt><dd>Space, W, or ↑</dd>
           <dt>Dash</dt><dd>Z or L</dd>
+          <dt>Lift a crate</dt><dd>S or ↓ while standing on it</dd>
           <dt>Retry</dt><dd>R</dd>
         </dl>
         <p class="touch-hint">Use the on-screen controls. Turn your device sideways for a wider view.</p>
@@ -131,14 +132,14 @@
       message.textContent = "Loading the game…";
       progress.hidden = false;
       const loader = document.createElement("script");
-      loader.src = build + "PublisherDemo.loader.js";
+      loader.src = build + "PublisherDemoPatch.loader.js";
       loader.onerror = showError;
       loader.onload = async () => {
         try {
           await createUnityInstance(canvas, {
-            dataUrl: build + "PublisherDemo.data.unityweb",
-            frameworkUrl: build + "PublisherDemo.framework.js.unityweb",
-            codeUrl: build + "PublisherDemo.wasm.unityweb",
+            dataUrl: build + "PublisherDemoPatch.data.unityweb",
+            frameworkUrl: build + "PublisherDemoPatch.framework.js.unityweb",
+            codeUrl: build + "PublisherDemoPatch.wasm.unityweb",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "DefaultCompany",
             productName: "Simon's Lab 4",
