@@ -102,7 +102,7 @@
           <dt>Lift a crate</dt><dd>S or ↓ while standing on it</dd>
           <dt>Retry</dt><dd>R</dd>
         </dl>
-        <p class="touch-hint">Touch the game to bring up the pad. Drag left or right to move, up to jump, or down to lift a crate you're standing on. Double-tap to dash.</p>
+        <p class="touch-hint">Touch the left half for the pad. Drag sideways to move, up to jump, or down to lift a crate you're standing on. Tap the right half to dash. Touch with two fingers to fire an armed Black Hole.</p>
         <noscript><p>Enable JavaScript to play.</p></noscript>
       </div>
     </section>
@@ -132,14 +132,14 @@
       message.textContent = "Loading the game…";
       progress.hidden = false;
       const loader = document.createElement("script");
-      loader.src = build + "PublisherDemoTouch.loader.js";
+      loader.src = build + "PublisherDemoGestures.loader.js";
       loader.onerror = showError;
       loader.onload = async () => {
         try {
           await createUnityInstance(canvas, {
-            dataUrl: build + "PublisherDemoTouch.data.unityweb",
-            frameworkUrl: build + "PublisherDemoTouch.framework.js.unityweb",
-            codeUrl: build + "PublisherDemoTouch.wasm.unityweb",
+            dataUrl: build + "PublisherDemoGestures.data.unityweb",
+            frameworkUrl: build + "PublisherDemoGestures.framework.js.unityweb",
+            codeUrl: build + "PublisherDemoGestures.wasm.unityweb",
             streamingAssetsUrl: "StreamingAssets",
             companyName: "DefaultCompany",
             productName: "Simon's Lab 4",
