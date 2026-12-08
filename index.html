@@ -95,14 +95,14 @@
 
     reload.onclick = () => location.reload();
     const loader = document.createElement("script");
-    loader.src = build + "PublisherDemoHazardAudio.loader.js";
+    loader.src = build + "PublisherDemoMechanicAudio.loader.js";
     loader.onerror = showError;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: build + "PublisherDemoHazardAudio.data.unityweb",
-          frameworkUrl: build + "PublisherDemoHazardAudio.framework.js.unityweb",
-          codeUrl: build + "PublisherDemoHazardAudio.wasm.unityweb",
+          dataUrl: build + "PublisherDemoMechanicAudio.data.unityweb",
+          frameworkUrl: build + "PublisherDemoMechanicAudio.framework.js.unityweb",
+          codeUrl: build + "PublisherDemoMechanicAudio.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "DefaultCompany",
           productName: "Simon's Lab 4",
