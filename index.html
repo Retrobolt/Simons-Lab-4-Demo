@@ -95,14 +95,14 @@
 
     reload.onclick = () => location.reload();
     const loader = document.createElement("script");
-    loader.src = build + "PublisherDemoWhiteDeath.loader.js";
+    loader.src = build + "PublisherDemoWhiteDeathRooms.loader.js";
     loader.onerror = showError;
     loader.onload = async () => {
       try {
         await createUnityInstance(canvas, {
-          dataUrl: build + "PublisherDemoWhiteDeath.data.unityweb",
-          frameworkUrl: build + "PublisherDemoWhiteDeath.framework.js.unityweb",
-          codeUrl: build + "PublisherDemoWhiteDeath.wasm.unityweb",
+          dataUrl: build + "PublisherDemoWhiteDeathRooms.data.unityweb",
+          frameworkUrl: build + "PublisherDemoWhiteDeathRooms.framework.js.unityweb",
+          codeUrl: build + "PublisherDemoWhiteDeathRooms.wasm.unityweb",
           streamingAssetsUrl: "StreamingAssets",
           companyName: "DefaultCompany",
           productName: "Simon's Lab 4",
